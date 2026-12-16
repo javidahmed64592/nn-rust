@@ -61,7 +61,7 @@
     <Product
         Id='*'
         Name='template_rust'
-        UpgradeCode='F907DF88-7AA9-4257-AD19-515DF69BAAC3'
+        UpgradeCode='F66957B9-1077-4305-8DB7-16AD15C374BA'
         Manufacturer='Javid Ahmed'
         Language='1033'
         Codepage='1252'
@@ -110,7 +110,7 @@
                     -->
 
                     <Directory Id='Bin' Name='bin'>
-                        <Component Id='Path' Guid='EF829ECD-A13B-4D95-8332-5847850B2EC3' KeyPath='yes'>
+                        <Component Id='Path' Guid='BDE283F7-30D9-42C9-B937-F13CA15048F3' KeyPath='yes'>
                             <Environment
                                 Id='PATH'
                                 Name='PATH'
@@ -173,7 +173,7 @@
         <!--<Icon Id='ProductICO' SourceFile='wix\Product.ico'/>-->
         <!--<Property Id='ARPPRODUCTICON' Value='ProductICO' />-->
 
-        <Property Id='ARPHELPLINK' Value='https://github.com/javidahmed64592/template-rust'/>
+        <Property Id='ARPHELPLINK' Value='https://github.com/javidahmed64592/nn-rust'/>
         
         <UI>
             <UIRef Id='WixUI_FeatureTree'/>
