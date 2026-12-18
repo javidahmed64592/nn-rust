@@ -1,9 +1,13 @@
+//! A stack of layers, and training it.
+
 use crate::activations::Activation;
 use crate::layer::Layer;
 use crate::loss;
 use crate::matrix::Matrix;
 
+/// A neural network: layers that each feed the next.
 pub struct Network {
+    /// The layers, from input to output.
     layers: Vec<Layer>,
 }
 
@@ -18,6 +22,7 @@ impl Network {
         Network { layers }
     }
 
+    /// Passes a column vector through every layer, and returns the output. Each layer remembers its input and output for the next backward pass.
     pub fn forward(&mut self, input: &Matrix) -> Matrix {
         let mut a = input.clone();
         for layer in self.layers.iter_mut() {

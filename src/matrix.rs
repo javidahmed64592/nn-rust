@@ -1,15 +1,25 @@
+//! A dense matrix of `f64`, with the arithmetic that the network needs.
+
 use rand::Rng;
 use std::ops::{Add, Mul, Sub};
 
 /// A simple row-major dense matrix of f64.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Matrix {
+    /// Number of rows.
     pub rows: usize,
+    /// Number of columns.
     pub cols: usize,
+    /// The values, one row after another.
     pub data: Vec<f64>,
 }
 
 impl Matrix {
+    /// Creates a matrix from its values, one row after another.
+    ///
+    /// # Panics
+    ///
+    /// If there aren't `rows * cols` values.
     pub fn new(rows: usize, cols: usize, data: Vec<f64>) -> Self {
         assert_eq!(
             data.len(),
@@ -22,6 +32,7 @@ impl Matrix {
         Matrix { rows, cols, data }
     }
 
+    /// Creates a matrix of zeros.
     pub fn zeros(rows: usize, cols: usize) -> Self {
         Matrix {
             rows,
@@ -45,10 +56,12 @@ impl Matrix {
         Matrix::new(values.len(), 1, values.to_vec())
     }
 
+    /// The value in row `r` and column `c`.
     pub fn get(&self, r: usize, c: usize) -> f64 {
         self.data[r * self.cols + c]
     }
 
+    /// Changes the value in row `r` and column `c`.
     pub fn set(&mut self, r: usize, c: usize, value: f64) {
         self.data[r * self.cols + c] = value;
     }
@@ -117,6 +130,7 @@ impl Matrix {
         )
     }
 
+    /// Swaps rows and columns.
     pub fn transpose(&self) -> Matrix {
         let mut result = Matrix::zeros(self.cols, self.rows);
         for r in 0..self.rows {
@@ -168,10 +182,12 @@ impl Mul for &Matrix {
     }
 }
 
+/// Tests of the matrix arithmetic.
 #[cfg(test)]
 mod tests {
     use super::*;
 
+    /// Adding and subtracting work on each value.
     #[test]
     fn test_add_sub() {
         let a = Matrix::new(1, 2, vec![1.0, 2.0]);
@@ -180,6 +196,7 @@ mod tests {
         assert_eq!((&b - &a).data, vec![2.0, 2.0]);
     }
 
+    /// Multiplying two 2x2 matrices gives the known result.
     #[test]
     fn test_multiply() {
         // [1 2; 3 4] * [5 6; 7 8] = [19 22; 43 50]
@@ -189,6 +206,7 @@ mod tests {
         assert_eq!(c.data, vec![19.0, 22.0, 43.0, 50.0]);
     }
 
+    /// The Hadamard product multiplies each pair of values.
     #[test]
     fn test_hadamard() {
         let a = Matrix::new(1, 3, vec![1.0, 2.0, 3.0]);
@@ -196,6 +214,7 @@ mod tests {
         assert_eq!(a.hadamard(&b).data, vec![4.0, 10.0, 18.0]);
     }
 
+    /// Transposing a 2x3 matrix gives the 3x2 matrix with rows and columns swapped.
     #[test]
     fn test_transpose() {
         // [1 2 3; 4 5 6] -> [1 4; 2 5; 3 6]
@@ -206,6 +225,7 @@ mod tests {
         assert_eq!(t.data, vec![1.0, 4.0, 2.0, 5.0, 3.0, 6.0]);
     }
 
+    /// Scaling multiplies every value.
     #[test]
     fn test_scale() {
         let a = Matrix::new(1, 3, vec![1.0, 2.0, 3.0]);
@@ -213,6 +233,7 @@ mod tests {
         assert_eq!(a.scale(s).data, vec![2.0, 4.0, 6.0]);
     }
 
+    /// The sum adds up every value.
     #[test]
     fn test_sum() {
         let a = Matrix::new(1, 3, vec![1.0, 2.0, 3.0]);

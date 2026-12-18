@@ -31,6 +31,8 @@ This trains a network with two inputs, four hidden neurons and one output to com
 - `Layer` is a fully-connected layer. Its forward pass computes `activation(W·a + b)`, and its backward pass updates its weights and biases and returns the gradient for the layer before it.
 - `Network` stacks layers, and trains them with stochastic gradient descent on the mean squared error, one example at a time.
 
+For development, see the [maintenance guide](docs/maintenance_guide.md).
+
 ## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.

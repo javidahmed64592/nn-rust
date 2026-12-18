@@ -1,7 +1,10 @@
+//! Trains a small network to compute XOR, and prints its predictions.
+
 use nn_rust::activations::Activation;
 use nn_rust::matrix::Matrix;
 use nn_rust::network::Network;
 
+/// Trains a network with two inputs, four hidden neurons and one output on XOR.
 fn main() {
     // XOR: not linearly separable, so it's a good minimal check that backprop
     // through a hidden layer is actually working (a single-layer network can't
