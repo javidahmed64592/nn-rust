@@ -1,7 +1,7 @@
 [package]
-name = "template_rust"
+name = "nn-rust"
 version = "0.1.0"
-description = "A template for creating Rust applications."
+description = "A neural network written from scratch in Rust."
 edition = "2024"
 repository = "https://github.com/javidahmed64592/nn-rust"
 license = "MIT"
@@ -14,7 +14,11 @@ license = false
 eula = false
 
 [dependencies]
+rand = "0.8"
 
 [profile.dist]
 inherits = "release"
 lto = "thin"
+
+[profile.release]
+opt-level = 3
