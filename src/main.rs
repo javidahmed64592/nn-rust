@@ -1,12 +1,6 @@
-mod activations;
-mod layer;
-mod loss;
-mod matrix;
-mod network;
-
-use activations::Activation;
-use matrix::Matrix;
-use network::Network;
+use nn_rust::activations::Activation;
+use nn_rust::matrix::Matrix;
+use nn_rust::network::Network;
 
 fn main() {
     // XOR: not linearly separable, so it's a good minimal check that backprop
@@ -26,10 +20,7 @@ fn main() {
     ];
 
     // 2 -> 4 (sigmoid) -> 1 (sigmoid)
-    let mut net = Network::new(&[
-        (2, 4, Activation::Sigmoid),
-        (4, 1, Activation::Sigmoid),
-    ]);
+    let mut net = Network::new(&[(2, 4, Activation::Sigmoid), (4, 1, Activation::Sigmoid)]);
 
     net.train(&inputs, &targets, 10_000, 0.5, 1_000);
 
