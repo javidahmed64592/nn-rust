@@ -1,18 +1,25 @@
+//! A fully-connected layer, and how it learns.
+
 use crate::activations::Activation;
 use crate::matrix::Matrix;
 
 /// A single fully-connected layer: z = W*a_prev + b, a = activation(z).
 pub struct Layer {
-    pub weights: Matrix, // shape (n_out, n_in)
-    pub biases: Matrix,  // shape (n_out, 1)
+    /// One row per output and one column per input, shape (n_out, n_in).
+    pub weights: Matrix,
+    /// One per output, shape (n_out, 1).
+    pub biases: Matrix,
+    /// Applied to the weighted inputs.
     pub activation: Activation,
 
-    // Cached from the last forward() call, needed by backward().
-    last_input: Option<Matrix>,  // a_prev, shape (n_in, 1)
-    last_output: Option<Matrix>, // a = activation(z), shape (n_out, 1)
+    /// The input to the last [`Layer::forward`], a_prev, shape (n_in, 1). Needed by [`Layer::backward`].
+    last_input: Option<Matrix>,
+    /// The output of the last [`Layer::forward`], a = activation(z), shape (n_out, 1). Needed by [`Layer::backward`].
+    last_output: Option<Matrix>,
 }
 
 impl Layer {
+    /// Creates a layer with random weights, scaled by `sqrt(2 / n_in)`, and zero biases.
     pub fn new(n_in: usize, n_out: usize, activation: Activation) -> Self {
         // He-style scaling: sqrt(2 / n_in)
         let scale = (2.0 / n_in as f64).sqrt();
@@ -64,10 +71,12 @@ impl Layer {
     }
 }
 
+/// Tests of a layer's forward and backward passes.
 #[cfg(test)]
 mod tests {
     use super::*;
 
+    /// A forward and backward pass give outputs and gradients of the right shapes.
     #[test]
     fn test_forward_backward() {
         let mut layer = Layer::new(2, 2, Activation::ReLU);

@@ -1,9 +1,15 @@
+//! Activation functions, which a layer applies to its weighted inputs.
+
 use crate::matrix::Matrix;
 
+/// A function applied to each of a layer's weighted inputs, so the network can learn more than linear functions.
 #[derive(Clone, Copy, Debug)]
 pub enum Activation {
+    /// `1 / (1 + e^-x)`, between 0 and 1.
     Sigmoid,
+    /// `tanh(x)`, between -1 and 1.
     Tanh,
+    /// `max(x, 0)`.
     ReLU,
 }
 
@@ -27,10 +33,12 @@ impl Activation {
     }
 }
 
+/// Tests of the activation functions' values.
 #[cfg(test)]
 mod tests {
     use super::*;
 
+    /// Sigmoid of 0 is 0.5.
     #[test]
     fn test_sigmoid() {
         let z = Matrix::new(1, 1, vec![0.0]);
@@ -38,6 +46,7 @@ mod tests {
         assert!((a.data[0] - 0.5).abs() < 1e-9);
     }
 
+    /// Tanh of 0 is 0.
     #[test]
     fn test_tanh() {
         let z = Matrix::new(1, 1, vec![0.0]);
@@ -45,6 +54,7 @@ mod tests {
         assert!((a.data[0] - 0.0).abs() < 1e-9);
     }
 
+    /// ReLU turns negative values into 0 and keeps the others.
     #[test]
     fn test_relu() {
         let z = Matrix::new(1, 3, vec![-1.0, 0.0, 2.0]);

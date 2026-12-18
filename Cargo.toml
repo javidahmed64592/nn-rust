@@ -16,6 +16,9 @@ eula = false
 [dependencies]
 rand = "0.8"
 
+[lints.rust]
+missing_docs = "warn"
+
 [profile.dist]
 inherits = "release"
 lto = "thin"
